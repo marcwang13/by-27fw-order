@@ -23,6 +23,21 @@
   .rail.folded .rail-body{display:none}
   .rail:not(.folded) .rail-bar{border-bottom:1px solid var(--line);margin-bottom:8px}
 }
+
+/* 季節商品資訊圖文 */
+.story .scard{min-width:0}
+.story .sgal{display:flex;gap:6px;overflow-x:auto;margin:2px 0 8px;padding-bottom:2px}
+.story .sgi{flex:none;height:78px;padding:0;border:1px solid var(--line);border-radius:3px;background:#fff;cursor:zoom-in;overflow:hidden}
+.story .sgi img{display:block;height:100%;width:auto}
+.story .sgp{flex:none;width:96px;padding:0 0 4px;border:1px solid var(--line);border-radius:3px;background:#fff;cursor:zoom-in;overflow:hidden;font:inherit;font-size:11px;line-height:1.35;color:#555;text-align:center}
+.story .sgp img{display:block;width:100%;height:84px;object-fit:contain;background:#fff;margin-bottom:3px}
+.story .sgp span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:0 4px}
+.story .sgi:hover,.story .sgp:hover{border-color:var(--acc,var(--fg))}
+.szm{position:fixed;inset:0;z-index:200;background:rgba(10,12,18,.82);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.szb{position:relative;max-width:min(1300px,96vw);max-height:92vh;background:#fff;border-radius:4px;padding:8px;cursor:default;display:flex;flex-direction:column}
+.szb img{display:block;max-width:100%;max-height:calc(92vh - 50px);object-fit:contain;margin:0 auto}
+.szc{padding:6px 4px 0;font-size:13px;color:#1c2333}
+.szx{position:absolute;top:8px;right:8px;z-index:2;border:0;width:32px;height:32px;border-radius:50%;background:rgb(0 0 0 / .55);color:#fff;font-size:18px;line-height:1;cursor:pointer}
 </style>
 <title>BLACK YAK 27FW 經銷訂貨</title>
 <link rel="icon" type="image/svg+xml" href="https://emerswhl-restock.surge.sh/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="https://emerswhl-restock.surge.sh/brand/favicon-32.png"><link rel="shortcut icon" href="https://emerswhl-restock.surge.sh/brand/favicon.ico"><link rel="apple-touch-icon" href="https://emerswhl-restock.surge.sh/brand/apple-touch-icon.png">
@@ -515,7 +530,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
   window.claude={ use:async n=> n==='downloads'?downloads : n==='user'?user : n==='db'?(URL_?db:null) : null };
 })();
 </script>
-<script src="story.js?v=20261118071852"></script>
+<script src="story.js?v=202612041430"></script>
 <script src="data.js?v=20261118071852"></script>
 <script src="imgs.js?v=20261118071852"></script>
 <script src="photos.js?v=20261118071852"></script>
@@ -659,10 +674,28 @@ function seriesInfoHTML(sheet,mon){
   const T=(window.BY_STORY&&window.BY_STORY.series)||{}; const x=T[sheet+'|'+mon]||T[mon]; if(!x) return '';
   return `<details class="sinfo" open><summary><b>商品資訊</b><span>${esc(x.gist||'')}</span></summary><ul>${(x.lines||[]).map(l=>`<li>${esc(l)}</li>`).join('')}</ul></details>`;
 }
+// 季節商品資訊圖文：卡片 sx＝系列圖路徑，pick＝[{sheet,theme,cat,gen,grp…,q:'關鍵字|關鍵字',n}] 依條件自動抓有圖的商品（同款只取一張）
+function sgMatch(it,f){ for(const k in f){ if(k==='n'||k==='cap') continue; const v=f[k]; if(k==='q'){ const s=[it.style,it.zh,it.en].join(' ').toLowerCase(); if(!String(v).toLowerCase().split('|').some(w=>s.includes(w))) return false; } else if(String(it[k]??'')!==String(v)) return false; } return true; }
+function sgH(it){ const pr=it.prods||[], ph=it.photos||[], kp=it.krp?(it.krp.p||[]):[]; return pr[0]||it.doll||ph[0]||kp[0]||''; }
+function sgThumb(h){ return typeof thumbSrc==='function'?thumbSrc(h):(IMG[h]||''); }
+function sgBig(h){ return typeof bigSrc==='function'?bigSrc(h):`big/${h}.jpg`; }
+function sgPicks(f){ const n=f.n||2, seen=new Set(), out=[]; for(const it of ITEMS){ if(seen.has(it.style)||!sgMatch(it,f)) continue; const h=sgH(it); if(!h||!sgThumb(h)) continue; seen.add(it.style); out.push({h,nm:f.cap||it.zh||it.en}); if(out.length>=n) break; } return out; }
+function sgPages(c){ if(typeof RPI==='undefined'||!c.pick) return []; const out=[], seen=new Set(); for(const f of c.pick){ for(const it of ITEMS){ if(!sgMatch(it,f)) continue; for(const [k,cap] of (RPI[it.id]||[])){ if(seen.has(k)||!/型錄/.test(cap||'')) continue; seen.add(k); out.push({k,cap}); } } } return out.slice(0,c.pages||2); }
+function storyGal(c){
+  const sx=sgPages(c).map(o=>sgBig(o.k)).concat(c.sx||[]).map(u=>`<button class="sgi" data-szx="${esc(u)}" data-cap="${esc(c.t)}"><img src="${esc(u)}" alt="${esc(c.t)}" loading="lazy" decoding="async"></button>`);
+  const pk=(c.pick||[]).flatMap(sgPicks).map(p=>{ const t=sgThumb(p.h), b=sgBig(p.h); return `<button class="sgp" data-szx="${esc(b)}" data-szf="${esc(t)}" data-cap="${esc(p.nm)}"><img src="${esc(b)}" alt="${esc(p.nm)}" loading="lazy" decoding="async"${t&&t!==b?` onerror="this.onerror=null;this.src=this.parentNode.dataset.szf"`:''}><span>${esc(p.nm)}</span></button>`; });
+  return (sx.length||pk.length)?`<div class="sgal">${sx.concat(pk).join('')}</div>`:'';
+}
+$('#overlay').addEventListener('click',e=>{
+  const z=e.target.closest('.szm'); if(z){ if(e.target.closest('.szx')||e.target===z) z.remove(); return; }
+  const b=e.target.closest('[data-szx]'); if(!b) return;
+  const d=document.createElement('div'); d.className='szm'; d.innerHTML=`<div class="szb" role="dialog" aria-label="放大圖片"><button class="szx" aria-label="關閉">×</button><img src="${esc(b.dataset.szx)}" alt=""${b.dataset.szf?` onerror="this.onerror=null;this.src='${esc(b.dataset.szf)}'"`:''}><div class="szc">${esc(b.dataset.cap||'')}</div></div>`;
+  $('#overlay').appendChild(d);
+});
 function storyHTML(){
   const D=(window.BY_STORY&&window.BY_STORY.season)||null; if(!D) return '';
   const tbl=t=>`<div class="tbl"><table><thead><tr>${t.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-  return `<div class="story"><p class="lead">${esc(D.lead)}</p>${D.sections.map(sec=>`<h3>${esc(sec.h)}</h3>${sec.note?`<p class="snote">${esc(sec.note)}</p>`:''}${sec.table?tbl(sec.table):''}${sec.cards?`<div class="scards">${sec.cards.map(c=>`<div class="scard"><h4>${esc(c.t)}</h4><ul>${c.b.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`).join('')}</div>`:''}`).join('')}<p class="sfoot">${esc(D.foot||'')}</p></div>`;
+  return `<div class="story"><p class="lead">${esc(D.lead)}</p>${D.sections.map(sec=>`<h3>${esc(sec.h)}</h3>${sec.note?`<p class="snote">${esc(sec.note)}</p>`:''}${sec.table?tbl(sec.table):''}${sec.cards?`<div class="scards">${sec.cards.map(c=>`<div class="scard"><h4>${esc(c.t)}</h4>${storyGal(c)}<ul>${c.b.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`).join('')}</div>`:''}`).join('')}<p class="sfoot">${esc(D.foot||'')}</p></div>`;
 }
 function openStory(){ $('#overlay').innerHTML=`<div class="scrim"><div class="panel" role="dialog" aria-label="季節商品資訊"><div class="phead"><h2>${esc((window.BY_STORY&&window.BY_STORY.season.title)||'季節商品資訊')}</h2><button class="btn sm x" data-close>關閉</button></div>${storyHTML()}</div></div>`; }
 $('#v-story').addEventListener('click',openStory);
