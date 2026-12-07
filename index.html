@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant" data-theme="dark">
 <head>
-<script>(function(){var V='20261205130334';try{var q=new URLSearchParams(location.search),x=new XMLHttpRequest();x.open('GET','version.json?t='+Date.now(),false);x.setRequestHeader('Cache-Control','no-cache');x.send();if(x.status===200){var L=JSON.parse(x.responseText).v;if(L&&L!==V&&q.get('v')!==L){q.set('v',L);location.replace(location.pathname+'?'+q.toString()+location.hash);}}}catch(e){}})();</script>
+<script>(function(){var V='20261207064949';try{var q=new URLSearchParams(location.search),x=new XMLHttpRequest();x.open('GET','version.json?t='+Date.now(),false);x.setRequestHeader('Cache-Control','no-cache');x.send();if(x.status===200){var L=JSON.parse(x.responseText).v;if(L&&L!==V&&q.get('v')!==L){q.set('v',L);location.replace(location.pathname+'?'+q.toString()+location.hash);}}}catch(e){}})();</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -466,7 +466,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
 
 <div id="overlay"></div>
 
-<script src="config.js?v=20261205130334"></script>
+<script src="config.js?v=20261207064949"></script>
 <script>
 /* GitHub Pages 版：以本機模擬原本 Claude 頁面的能力；送單改送到 Google Apps Script */
 (function(){
@@ -531,10 +531,10 @@ tfoot td{font-weight:700;background:var(--sunk)}
   window.claude={ use:async n=> n==='downloads'?downloads : n==='user'?user : n==='db'?(URL_?db:null) : null };
 })();
 </script>
-<script src="story.js?v=20261205130334"></script>
-<script src="data.js?v=20261205130334"></script>
-<script src="imgs.js?v=20261205130334"></script>
-<script src="photos.js?v=20261205130334"></script>
+<script src="story.js?v=20261207064949"></script>
+<script src="data.js?v=20261207064949"></script>
+<script src="imgs.js?v=20261207064949"></script>
+<script src="photos.js?v=20261207064949"></script>
 <script>
 (function(){
 const ITEMS = window.SDR_ITEMS || [];
@@ -658,7 +658,7 @@ function itemHTML(it){
       ${open?`<div class="detail">${it.ov?`<div><h4>商品概述</h4><p>${esc(it.ov)}</p></div>`:''}${it.dt?`<div><h4>商品細節</h4><p>${esc(it.dt)}</p></div>`:''}${(it.tech&&!it.tg)?`<div><h4>材質與科技</h4><p>${esc(it.tech)}</p></div>`:''}${it.fab?`<div><h4>布料</h4><p>${esc(it.fab)}</p></div>`:''}</div>`:''}
     </div>
     <div class="order">
-      <div class="ordtop"><div class="price">${it.price?`<small>台灣建議售價</small>${fmt(it.price)}`:'<small>價格原廠待定</small>'}</div><div class="sub" data-sub>${subHTML(it)}</div></div>
+      <div class="ordtop"><div class="price">${it.price?`<small>${it.priceRef?'參考價（原廠尚未提供本季定價）':'台灣建議售價'}</small>${fmt(it.price)}`:'<small>價格原廠待定</small>'}</div><div class="sub" data-sub>${subHTML(it)}</div></div>
       ${sizesBlock}
       ${sh?`<div class="share">上季 尺寸銷售佔比參考・<b>${esc(sh.k)}</b>${it.cat==="短褲"?"（依長褲腰圍）":""}</div>`:""}
     </div>
