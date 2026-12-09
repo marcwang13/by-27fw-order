@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>BLACK YAK 27FW 系列樹狀圖</title>
+<style>
+:root{--ink:#1d1d1b;--ink2:#55534e;--ink3:#8a877f;--bg:#f4f2ee;--line:#d9d5cc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrap{width:1840px;margin:0 auto;padding:30px 30px 50px}
+header{display:flex;align-items:flex-end;gap:30px;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.wm{font:800 38px/1 "Arial Black",Arial,sans-serif;letter-spacing:.06em}
+h1{margin:8px 0 0;font-size:22px}
+.go{margin-left:auto;font-size:15px;font-weight:700}
+.go a{color:var(--ink);border-bottom:2px solid #a63a17;text-decoration:none}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:16px 0 18px}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer}
+.chip i{width:9px;height:9px;border-radius:50%}
+.chip.off{opacity:.35}
+.pdf{margin-left:auto;border:1.5px solid var(--ink);border-radius:8px;padding:6px 14px;font-weight:600;color:var(--ink);text-decoration:none;background:#fff}
+.root{display:flex;justify-content:center}
+.rnode{background:var(--ink);color:#fff;border-radius:10px;padding:10px 26px;text-align:center}
+.rnode b{font:800 20px Arial,sans-serif;letter-spacing:.08em}
+.rnode div{font-size:12.5px;opacity:.8}
+.trunk{width:2px;height:22px;background:var(--ink);margin:0 auto}
+.books{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative;padding-top:22px;align-items:start}
+.hbar{position:absolute;top:0;height:2px;background:var(--ink)}
+.book.span2{grid-column:span 2}
+.book.span2 .lines{grid-template-columns:1fr 1fr;align-items:start}
+.book{position:relative}
+.book:before{content:"";position:absolute;top:-22px;left:50%;width:2px;height:22px;background:var(--ink)}
+.bnode{color:#fff;border-radius:10px;padding:11px 14px;text-align:center}
+.bnode b{display:block;font:800 18px Arial,sans-serif;letter-spacing:.04em}
+.bnode span{font-size:12.5px;opacity:.92}
+.lines{margin-top:14px;display:grid;gap:16px}
+.line{background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.lh{color:#fff;padding:7px 12px;display:flex;align-items:baseline;gap:10px}
+.lh b{font-size:19px}
+.lh .n{font-size:12px;opacity:.9}
+.lt{font-size:12.5px;color:var(--ink2);padding:8px 12px 2px}
+.lk{font-size:12px;color:var(--ink3);padding:0 12px 8px}
+.leaves{padding:4px 10px 4px}
+.leaf{display:flex;gap:10px;background:#fbfaf7;border:1px solid var(--line);border-left:5px solid;border-radius:8px;padding:9px 10px;margin-bottom:9px;cursor:pointer;break-inside:avoid}
+.leaf.dim{display:none}
+.mainimg{flex:0 0 78px;height:78px;background:#fff;border:1px solid #ece8df;border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.mainimg img{max-width:100%;max-height:100%}
+.lb{flex:1;min-width:0}
+.lf1{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nm{font:700 15.5px Arial,"Noto Sans CJK TC",sans-serif;letter-spacing:.01em}
+.role{font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px;color:#fff}
+.t2{font-size:11px;border:1px solid currentColor;border-radius:4px;padding:0 5px}
+.bagtag{font-size:11px;font-weight:700;background:#efe6dc;color:#7a4a2a;border-radius:4px;padding:1px 5px}
+.meta{margin-left:auto;font-size:12px;color:var(--ink2);white-space:nowrap}
+.pos{font-size:12.8px;margin-top:2px}
+.srp{font-size:12.5px;font-weight:400;margin-top:3px;color:#55534e}
+.thumbs{display:flex;gap:5px;margin-top:6px}
+.thumbs img{width:44px;height:44px;object-fit:contain;background:#fff;border:1px solid #ece8df;border-radius:5px}
+.more{display:none;font-size:12.3px;color:var(--ink2);margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+.more b{color:var(--ink)}
+.leaf.open .more{display:block}
+section.map{margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+section.map h2{margin:0;font-size:18px}
+section.map p{margin:4px 0 10px;color:var(--ink2);font-size:13px}
+svg text{font-family:"Noto Sans CJK TC",Arial,sans-serif}
+footer{margin-top:22px;font-size:12px;color:var(--ink3)}
+@media print{.bar{display:none}.more{display:block!important}body{background:#fff}.leaf{cursor:default}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><div class="wm">BLACK YAK</div><h1>27FW 系列樹狀圖</h1></div>
+  <div class="go">詳細商品資訊請看<a href="https://marcwang13.github.io/by-27fw-order/">訂單系統</a>＆訂單本</div>
+</header>
+<div class="bar">
+  <div class="seg" id="seg" hidden><button data-v="all" class="on">全部系列</button><button data-v="bag">只看</button></div>
+  <div class="legend" id="legend"></div>
+  <a class="pdf" href="BLACKYAK_27FW_系列樹狀圖.pdf" download>下載 PDF</a>
+</div>
+<div class="root"><div class="rnode"><b>BLACK YAK 27FW</b><div>2027 秋冬</div></div></div>
+<div class="trunk"></div>
+<div class="books" id="books"></div>
+<section class="map" >
+  <h2>服裝系列定位圖</h2>
+  <p>橫軸是使用情境（日常 → 高山），縱軸是產品層級（依機能、材質與系列角色判斷）。圓點大小＝款色數，顏色＝角色。</p>
+  <div id="map"></div>
+</section>
+<footer>資料來源：BLACK YAK 27FW 訂貨系統（原廠 27FW 訂單本、27FW Visual Strategy 中文版），2026/12 版。建議售價＝台灣建議售價（NTD）。角色標籤依台灣氣候與通路建議、款色數判斷，為艾盟仕內部整理，供選貨參考。</footer>
+</div>
+<script>
+const B=[{"k": "app", "t": "服裝", "sub": "上身＋下身", "season": "27FW", "col": "#2d4a3e", "span": 0, "lines": [{"name": "山岳保暖", "t": "秋冬登山與日常的層次穿搭：排汗層、刷毛中層、羽絨與 Tough Shield 防護。", "k": "", "series": [{"name": "ALPINE A", "styles": 29, "colors": 72, "fa": 0, "pmin": 1680, "pmax": 9980, "pend": 0, "bag": 0, "inmap": 1, "role": "主力", "tag2": "", "ctx": 2.8, "tier": 1.5, "pos": "秋冬基本層次：長袖T、刷毛中層、輕量保暖外套，台灣秋冬最好搭。", "intro": "秋冬登山與日常的基本層次：排汗層、刷毛中層、輕量保暖外層。27FW 主軸是把登山穿搭做成整套冬季系統，一層一層疊。", "key": "", "img": ["img/546e883a8e0a.jpg", "img/6a8636733529.jpg", "img/05a3476b4458.jpg", "img/2b9fdc627e2e.jpg"]}, {"name": "ALPINE B", "styles": 13, "colors": 34, "fa": 0, "pmin": 3980, "pmax": 31380, "pend": 0, "bag": 0, "inmap": 1, "role": "主力", "tag2": "", "ctx": 4.6, "tier": 2.6, "pos": "輕量羽絨與保暖中層，適合台灣冬季洋蔥式穿搭。", "intro": "冬季羽絨與保暖中層，含 Hima、Alaya 經典版型。Hima & Alaya 是消費者熟悉的冬季羽絨版型，這季保留經典設計、修正版型與細節。", "key": "", "img": ["img/4a1ad1ae1819.jpg", "img/88c321225b4b.jpg", "img/0afc4bfd9abb.jpg", "img/7431910bf151.jpg"]}, {"name": "TOUGH SHIELD", "styles": 17, "colors": 42, "fa": 0, "pmin": 3380, "pmax": 11880, "pend": 0, "bag": 0, "inmap": 1, "role": "主力", "tag2": "", "ctx": 5.6, "tier": 2.3, "pos": "從長褲延伸成整套，台灣山友全年穿長褲，可列主力。", "intro": "從長褲擴大成整套：外層、中層、內層互相搭配。立體剪裁、耐用布料。", "key": "", "img": ["img/9149adab5c81.jpg", "img/f29e558250eb.jpg", "img/2868aeeabb75.jpg", "img/993c2038e8a3.jpg"]}, {"name": "THERMO SHIELD", "styles": 2, "colors": 10, "fa": 0, "pmin": 4880, "pmax": 4880, "pend": 0, "bag": 0, "inmap": 1, "role": "補充款", "tag2": "", "ctx": 4, "tier": 1.9, "pos": "保暖拉鍊衫，補足中層選擇。", "intro": "保暖拉鍊中層，可單穿也可疊穿。", "key": "", "img": ["img/c5102587a1d1.jpg", "img/0da9335f1d20.jpg", "img/3880c99cb4f6.jpg", "img/9f9d1805baf3.jpg"]}]}, {"name": "專業運動", "t": "Stone Master 攀岩系列、冬季越野跑，與 DNS 頂規線。", "k": "", "series": [{"name": "攀岩", "styles": 13, "colors": 47, "fa": 0, "pmin": 2780, "pmax": 12080, "pend": 0, "bag": 0, "inmap": 1, "role": "主力", "tag2": "", "ctx": 7, "tier": 2.8, "pos": "Stone Master 輕暖羽絨與刷毛，攀岩出身也適合冬季日常。", "intro": "Stone Master：攀岩出身，輕、暖，也適合冬季日常。原廠材質方向：10D 布料搭配石墨烯相關材質，有女款專屬版型。", "key": "", "img": ["img/27ffe5deb97d.jpg", "img/49e7fa93c54f.jpg", "img/c50da5172f3f.jpg", "img/412e8ca5ba2b.jpg"]}, {"name": "越野跑", "styles": 12, "colors": 24, "fa": 0, "pmin": 3680, "pmax": 5480, "pend": 0, "bag": 0, "inmap": 1, "role": "專業機能", "tag2": "", "ctx": 7.8, "tier": 2.4, "pos": "冬季越野跑，透氣好活動、保暖適中。", "intro": "冬季跑步：透氣、好活動、保暖適中。冬季主打 AIR-VENT 管狀羽絨。", "key": "", "img": ["img/b5ec2b81ad9d.jpg", "img/2411cda6a151.jpg", "img/9c47b714ac9d.jpg", "img/2dce8ad02c07.jpg"]}, {"name": "DNS 頂規線", "styles": 16, "colors": 33, "fa": 0, "pmin": 5580, "pmax": 28180, "pend": 0, "bag": 0, "inmap": 1, "role": "高單形象", "tag2": "", "ctx": 9.4, "tier": 4, "pos": "完整洋蔥式頂規線：外層防護、保暖層、厚羽絨，形象陳列。", "intro": "完整洋蔥式系列：外層防護、保暖層、厚羽絨。外層／防護：GORE-TEX 硬殼外套（Javari GTX 為四季硬殼）。", "key": "", "img": ["img/85109368dd47.jpg", "img/69610a6eb657.jpg", "img/a957591f95ca.jpg", "img/eab4c8cef90a.jpg"]}]}, {"name": "中國專屬款", "t": "原廠中國市場專屬款，選款前先確認台灣是否適用。", "k": "", "series": [{"name": "中國專屬款", "styles": 29, "colors": 75, "fa": 0, "pmin": 2380, "pmax": 17080, "pend": 0, "bag": 0, "inmap": 1, "role": "試單觀察", "tag2": "", "ctx": 2, "tier": 2.2, "pos": "原廠中國市場專屬款，選款前先確認台灣是否適用。", "intro": "原廠為中國市場規劃的外套、鋪棉與羽絨款。", "key": "", "img": ["img/d5511ddb7e94.jpg", "img/80c948a7ef98.jpg", "img/ad5d5fd11290.jpg", "img/b508cfb237db.jpg"]}]}]}, {"k": "acc", "t": "配件", "sub": "Accessories", "season": "27FW", "col": "#8a6d1f", "span": 0, "lines": [{"name": "配件", "t": "帽子、手套、頸圍依保暖程度分級，加上背包與冬季襪。", "k": "", "series": [{"name": "帽子", "styles": 12, "colors": 27, "fa": 0, "pmin": 1680, "pmax": 3980, "pend": 0, "bag": 0, "inmap": 0, "role": "長銷基本", "tag2": "", "ctx": 0, "tier": 0, "pos": "依保暖程度分 LV1／LV2／LV3，秋冬加購主力。", "intro": "季節配色，依保暖程度分 LV1／LV2／LV3。LV1 輕量：涼爽天氣活動，輕盈、排汗。", "key": "", "img": ["img/73ce02a78d5a.jpg", "img/e060af9323d1.jpg", "img/d6d474aae338.jpg", "img/c91b11293f9d.jpg"]}, {"name": "頸圍／頭帶", "styles": 12, "colors": 23, "fa": 0, "pmin": 1480, "pmax": 2780, "pend": 0, "bag": 0, "inmap": 0, "role": "加購小物", "tag2": "", "ctx": 0, "tier": 0, "pos": "輕薄好帶，台灣秋冬登山與騎車都用得到。", "intro": "冬季保暖配件，依保暖程度搭配服裝。LV1 輕量排汗，LV2 保暖防風，LV3 包覆保暖。", "key": "", "img": ["img/8f5362ce3c72.jpg", "img/b708f3c4a1c6.jpg", "img/10a9720b3e7a.jpg", "img/3bf5a1c1aa3b.jpg"]}, {"name": "手套", "styles": 8, "colors": 17, "fa": 0, "pmin": 2180, "pmax": 6180, "pend": 0, "bag": 0, "inmap": 0, "role": "補充款", "tag2": "", "ctx": 0, "tier": 0, "pos": "輕量日常、防風活動、寒冷多層三種用途。", "intro": "三種用途：輕量日常、防風活動、寒冷多層。輕量／日常：輕薄好活動。", "key": "", "img": ["img/54c6763f9fee.jpg", "img/17b14bcaec18.jpg", "img/55d52d4effad.jpg", "img/3a56c70e30e7.jpg"]}, {"name": "襪子／綁腿", "styles": 6, "colors": 12, "fa": 0, "pmin": 590, "pmax": 2780, "pend": 0, "bag": 0, "inmap": 0, "role": "加購小物", "tag2": "", "ctx": 0, "tier": 0, "pos": "冬季健行的腳部保暖與防護。", "intro": "冬季健行的腳部保暖與防護。搭配登山健行鞋與冬季靴，組成完整冬季裝備。", "key": "", "img": ["img/7f6ed5e5f64b.jpg", "img/badfc876a58a.jpg", "img/8037be1c9990.jpg", "img/7f7e9eb97437.jpg"]}, {"name": "背包／包款", "styles": 8, "colors": 10, "fa": 0, "pmin": 1180, "pmax": 24480, "pend": 0, "bag": 0, "inmap": 0, "role": "補充款", "tag2": "", "ctx": 0, "tier": 0, "pos": "經典、技術、模組三種用途的背包與配件包。", "intro": "經典、技術、模組三種用途。YAK HORN：經典登山包系列，這季翻新。", "key": "", "img": ["img/103c7da5aa40.jpg", "img/3b554defcce0.jpg", "img/b8e7af25ad32.jpg", "img/17b2e7ba7c57.jpg"]}]}]}, {"k": "ftw", "t": "鞋款", "sub": "Footwear", "season": "27FW", "col": "#5a3e2b", "span": 0, "lines": [{"name": "鞋款", "t": "快速健行鞋、越野跑鞋與休閒保暖鞋。", "k": "", "series": [{"name": "休閒／保暖鞋", "styles": 3, "colors": 11, "fa": 0, "pmin": 3680, "pmax": 7780, "pend": 0, "bag": 0, "inmap": 0, "role": "補充款", "tag2": "", "ctx": 0, "tier": 0, "pos": "LOAF 好穿脫、YORKSHIRE 經典、ALASKA 寒季靴，建議少量。", "intro": "日常經典、好穿脫、寒季保暖分開。LOAF：好穿脫，戶外到日常都適合；LOAF MOC 是冬季保暖舒適款。", "key": "", "img": ["img/0bf2504d99c4.jpg", "img/551cd1107c46.jpg", "img/db25240b27d5.jpg", "img/1ca8c5e3f14d.jpg"]}, {"name": "健行鞋", "styles": 4, "colors": 11, "fa": 0, "pmin": 8380, "pmax": 9980, "pend": 0, "bag": 0, "inmap": 0, "role": "主力", "tag2": "", "ctx": 0, "tier": 0, "pos": "EXUM GTX 快速健行鞋，鞋款主力。", "intro": "快速健行：EXUM GTX 為核心。EXUM GTX：Vibram 大底、Y-FRAME 支撐、CORDURA 鞋面。", "key": "", "img": ["img/fb79e55913d8.jpg", "img/ef6aed85f22c.jpg", "img/16d48ad081be.jpg", "img/7ab7957059b4.jpg"]}, {"name": "越野跑鞋", "styles": 3, "colors": 8, "fa": 0, "pmin": 8080, "pmax": 9380, "pend": 0, "bag": 0, "inmap": 0, "role": "專業機能", "tag2": "", "ctx": 0, "tier": 0, "pos": "依地形、緩震與用途分級的越野跑鞋。", "intro": "依地形、緩震與用途分級。TRAIL-X 02 GTX：BOA、Vibram、GORE-TEX，全天候越野。", "key": "", "img": ["img/26cd3cdfc653.jpg", "img/28a6dfce332d.jpg", "img/d094caac7853.jpg", "img/3f773f3a7532.jpg"]}]}]}];
+const CFG={"scope": null, "cols": 3, "short": {"ALPINE A": "Alpine A", "ALPINE B": "Alpine B", "TOUGH SHIELD": "Tough Shield", "THERMO SHIELD": "Thermo Shield", "DNS 頂規線": "DNS 頂規線"}, "xl": [["日常", 0.8], ["郊山", 3], ["登山", 5.5], ["越野／攀岩", 7.4], ["高山", 9.5]], "yl": ["基本", "日常", "主力", "進階", "頂規"]};
+const ROLE_ALL={'主力':'#a63a17','長銷基本':'#1d1d1b','入門走量':'#6b7f5a','加購小物':'#c28a2c','補充款':'#8a877f','高單形象':'#3b5b7a','新品':'#d0602f','聯名':'#7a3b6a','限定款':'#7a3b6a','專業機能':'#4f6f72','生活帽款':'#9b8f7a','潮流話題':'#b0476b','試單觀察':'#a39e93'};
+const USED=new Set(B.flatMap(b=>b.lines.flatMap(l=>l.series.map(s=>s.role))));const ROLE_C=Object.fromEntries(Object.entries(ROLE_ALL).filter(([k])=>USED.has(k)));
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let mode='all';const off=new Set();
+document.getElementById('legend').innerHTML=Object.entries(ROLE_C).map(([r,c])=>`<span class="chip" data-r="${r}"><i style="background:${c}"></i>${r}</span>`).join('');
+const nt=n=>n.toLocaleString('en-US');const srp=s=>s.pmin==null?'待定':`NT$${nt(s.pmin)}${s.pmax!==s.pmin?'–'+nt(s.pmax):''}${s.pend?'（部分待定）':''}`;
+const sum=(a,f)=>a.reduce((x,y)=>x+f(y),0);
+function leaf(s,col){
+  const [m,...t]=s.img;
+  return `<div class="leaf" style="border-left-color:${col}" data-bag="${s.bag}" data-role="${esc(s.role)}">
+   <div class="mainimg">${m?`<img src="${m}" loading="lazy">`:''}</div>
+   <div class="lb"><div class="lf1"><span class="nm" style="color:${col}">${esc(s.name)}</span><span class="role" style="background:${ROLE_C[s.role]}">${esc(s.role)}</span>${s.tag2?`<span class="t2" style="color:${col}">${esc(s.tag2)}</span>`:''}${s.bag&&CFG.scope?`<span class="bagtag">${CFG.scope}</span>`:''}<span class="meta">${s.styles} 款・${s.colors} 色</span></div>
+   <div class="srp">建議售價 ${srp(s)}</div><div class="pos">${esc(s.pos)}</div>
+   ${t.length?`<div class="thumbs">${t.map(i=>`<img src="${i}" loading="lazy">`).join('')}</div>`:''}
+   <div class="more">${esc(s.intro)}${s.key?`<br><b>主打：</b>${esc(s.key)}`:''}${s.fa?`<br>F28 秋冬色 ${s.fa} 款色`:''}</div></div></div>`;
+}
+document.getElementById('books').innerHTML=B.map(b=>{
+  const all=b.lines.flatMap(l=>l.series);
+  return `<div class="book${b.span?' span2':''}"><div class="bnode" style="background:${b.col}"><b>${b.t}</b><span>${b.sub}・${b.season}・${all.length} 系列・${sum(all,s=>s.colors)} 款色</span></div>
+  <div class="lines">${b.lines.map(l=>`<div class="line"><div class="lh" style="background:${b.col}"><b>${esc(l.name)}</b><span class="n">${l.series.length} 系列・${sum(l.series,s=>s.styles)} 款・${sum(l.series,s=>s.colors)} 款色</span></div>
+  <div class="lt">${esc(l.t)}</div>${l.k?`<div class="lk">主打：${esc(l.k)}</div>`:''}<div class="leaves">${l.series.map(s=>leaf(s,b.col)).join('')}</div></div>`).join('')}</div></div>`;
+}).join('');
+(function(){const bk=document.getElementById('books');bk.style.gridTemplateColumns=`repeat(${CFG.cols},1fr)`;const ns=[...bk.querySelectorAll('.bnode')];requestAnimationFrame(()=>{const r0=bk.getBoundingClientRect();const xs=ns.map(n=>{const r=n.getBoundingClientRect();return r.left+r.width/2-r0.left;});const h=document.createElement('div');h.className='hbar';h.style.left=Math.min(...xs)+'px';h.style.width=(Math.max(...xs)-Math.min(...xs))+'px';bk.appendChild(h);});})();
+function apply(){document.querySelectorAll('.leaf').forEach(e=>e.classList.toggle('dim',(mode==='bag'&&e.dataset.bag!=='1')||off.has(e.dataset.role)));
+ document.querySelectorAll('.line').forEach(l=>l.style.display=[...l.querySelectorAll('.leaf')].some(x=>!x.classList.contains('dim'))?'':'none');}
+document.getElementById('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.v;document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b));apply();};
+document.getElementById('legend').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;const r=c.dataset.r;off.has(r)?off.delete(r):off.add(r);c.classList.toggle('off');apply();};
+document.getElementById('books').onclick=e=>{const l=e.target.closest('.leaf');if(l)l.classList.toggle('open');};
+(function(){
+  const SHORT=Object.assign({'SURFBOARD BAGS - TRAVEL':'衝浪旅行板袋','SURFBOARD BAGS - DAY USE':'日常單板袋','SURFBOARD SOCKS':'板襪','BIKE BACKPACKS WOMENS & YOUTH':'女款／兒童單車背包','BIKE BACKPACKS':'單車水袋背包','BIKE HIP PACKS':'單車腰包','BIKE TRAVEL':'載車墊／托運袋','BUILDER PACKS & ACCESSORIES':'Builder 步道背包','SURF BAGS':'乾濕分離包','SMALL ACCESSORIES':'筆袋／便當袋','GROM | MISSION':'Grom／Mission','VALUE CHANNEL':'Value Channel','EQ DUFFLE':'EQ 旅行袋','NEO COATED TRAVEL':'Neo Coated 旅行','SPLIT FRANCHISE':'Split 旅行','365 TRAVEL':'365 旅行箱','TRAVEL KITS':'盥洗包','HIP PACKS':'腰包','TOTES':'托特包','STREET（96 HELI／MISSION）':'Street 街頭版','CAMPUS 週年／PREMIUM':'Campus 週年／Premium','MISSION（雪地背包）':'Mission 雪地背包','HELI DAYPACK LT':'Heli Daypack LT','J-CONNECTION 2.0':'J-Connection 2.0','RENOVATION 2.0':'Renovation 2.0','ATLAS 2.0':'Atlas 2.0','EDUCATED':'Educated','METHOD':'Method','VERGE':'Verge','HELI 2.0':'Heli 2.0 野雪','POACHER 2.0':'Poacher 2.0'},CFG.short||{});
+  const pts=B.flatMap(b=>b.lines.flatMap(l=>l.series.filter(s=>s.inmap).map(s=>({...s,col:b.col}))));
+  const W=1780,H=640,L=80,Rr=30,T=24,Bm=56;
+  const x=c=>L+(W-L-Rr)*(c+0.6)/11.2, y=t=>T+(H-T-Bm)*(1-(t+0.5)/5);
+  pts.sort((a,b)=>a.ctx-b.ctx||a.tier-b.tier);const used=[];
+  pts.forEach(p=>{p.cx=x(p.ctx);p.cy=y(p.tier);p.r=6+Math.sqrt(p.colors)*1.7;let k=0;
+    while(used.some(u=>Math.hypot(u.cx-p.cx,u.cy-p.cy)<u.r+p.r+3)&&k<14){p.cy+=(k%2?-1:1)*(10+5*k);k++;} used.push(p);});
+  const boxes=[];
+  pts.forEach(p=>{const t=SHORT[p.name]||p.name, w=[...t].reduce((a,c)=>a+(/[㐀-鿿（）／]/.test(c)?12.5:7),0);
+    const right=p.cx+p.r+5+w<W-Rr; let lx=right?p.cx+p.r+5:p.cx-p.r-5, ly=p.cy+4;
+    const bx=()=>right?[lx,lx+w]:[lx-w,lx]; let k=0;
+    while((boxes.some(b=>{const[a1,a2]=bx();return a1<b[1]+4&&a2>b[0]-4&&Math.abs(ly-b[2])<15;})||used.some(u=>u!==p&&(()=>{const[a1,a2]=bx();return u.cx+u.r>a1&&u.cx-u.r<a2&&Math.abs(u.cy-(ly-4))<u.r+5;})()))&&k<14){ly=p.cy+4+15*(k%2?-(k>>1)-1:(k>>1)+1);k++;}
+    const[a1,a2]=bx();boxes.push([a1,a2,ly]);Object.assign(p,{lx,ly,anchor:right?'start':'end',t});});
+  let g=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;
+  CFG.yl.forEach((t,i)=>{g+=`<line x1="${L}" x2="${W-Rr}" y1="${y(i)}" y2="${y(i)}" stroke="#ece8df"/><text x="${L-10}" y="${y(i)+4}" font-size="12.5" fill="#55534e" text-anchor="end">${t}</text>`;});
+  CFG.xl.forEach(([t,c])=>{g+=`<text x="${x(c)}" y="${H-20}" font-size="13" fill="#55534e" text-anchor="middle">${t}</text>`;});
+  g+=`<line x1="${L}" x2="${W-Rr}" y1="${H-Bm}" y2="${H-Bm}" stroke="#1d1d1b"/>`;
+  pts.forEach(p=>{g+=`<circle cx="${p.cx}" cy="${p.cy}" r="${p.r}" fill="${ROLE_C[p.role]}" fill-opacity=".85" stroke="#fff" stroke-width="1.5"><title>${esc(p.name)}｜${srp(p)}｜${p.colors} 款色</title></circle><text x="${p.lx}" y="${p.ly}" font-size="12" fill="#1d1d1b" text-anchor="${p.anchor}" paint-order="stroke" stroke="#fff" stroke-width="3">${esc(p.t)}</text>`;});
+  document.getElementById('map').innerHTML=g+'</svg>';
+})();
+</script>
+</body>
+</html>
