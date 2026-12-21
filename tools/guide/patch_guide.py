@@ -9,8 +9,8 @@ p, key = sys.argv[1], sys.argv[2]
 s = open(p, encoding='utf-8').read()
 if 'v-dguide' in s:
     print(p, '已經有下單指南入口，略過'); sys.exit()
-CSS = """.gdp{max-width:1440px;width:96vw;height:92vh;margin:auto;display:flex;flex-direction:column;gap:10px;border-radius:10px}.gdp iframe{flex:1;width:100%;border:0;border-radius:10px;background:#f4f2ee}
-@media (max-width:600px){.gdp{width:100vw;height:94vh;padding:10px}.gdp .phead h2{font-size:17px;white-space:nowrap}.gdp .gdl{display:none}.gdp .phead [data-close]{margin-left:auto}.gdp .phead a{display:none}}
+CSS = """.panel.gdp{max-width:1440px;width:96vw;height:92vh;margin:auto;display:flex;flex-direction:column;gap:10px;border-radius:10px}.gdp iframe{flex:1;width:100%;border:0;border-radius:10px;background:#f4f2ee}
+@media (max-width:600px){.panel.gdp{width:100vw;height:94vh;padding:10px}.gdp .phead h2{font-size:17px;white-space:nowrap}.gdp .gdl{display:none}.gdp .phead [data-close]{margin-left:auto}.gdp .phead a{display:none}}
 """
 JS = """
 /* 2026-12-21 下單指南（config.js GUIDE＋GUIDE_TITLE）：頁首入口；每次進站（同一分頁一次）先跳出指南，按關閉才開始下單。tools/guide/patch_guide.py 套用 */
