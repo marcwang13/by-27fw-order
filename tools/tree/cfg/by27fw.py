@@ -3,14 +3,14 @@ REPO='/home/claude/by-27fw-order'; KEY='by-27fw'
 TITLE='BLACK YAK 27FW 系列樹狀圖'; WM='BLACK YAK'; H1='27FW 系列樹狀圖'
 LINK='https://marcwang13.github.io/by-27fw-order/'; PDF='BLACKYAK_27FW_系列樹狀圖.pdf'
 ROOT='BLACK YAK 27FW'; ROOTSUB='2027 秋冬'; COLS=3
-FOOT='資料來源：BLACK YAK 27FW 訂貨系統（原廠 27FW 訂單本、27FW Visual Strategy 中文版），2026/12 版。建議售價＝台灣建議售價（NTD）。角色標籤依台灣氣候與通路建議、款色數判斷，為艾盟仕內部整理，供選貨參考。'
+FOOT='資料來源：BLACK YAK 27FW 訂貨系統（品牌 27FW 訂單本、27FW Visual Strategy 中文版），2026/12 版。建議售價＝台灣建議售價（NTD）。角色標籤依台灣氣候與通路建議、款色數判斷，為艾盟仕內部整理，供選貨參考。'
 ST=story(REPO); intro=mk_intro(ST)
 def series(x): return x['theme']
 BOOKS=[
  dict(k='app',t='服裝',sub='上身＋下身',season='27FW',col='#2d4a3e',lines=[
    dict(name='山岳保暖',series=['ALPINE A','ALPINE B','TOUGH SHIELD','THERMO SHIELD'],t='秋冬登山與日常的層次穿搭：排汗層、刷毛中層、羽絨與 Tough Shield 防護。'),
    dict(name='專業運動',series=['攀岩','越野跑','DNS 頂規線'],t='Stone Master 攀岩系列、冬季越野跑，與 DNS 頂規線。'),
-   dict(name='中國專屬款',series=['中國專屬款'],t='原廠中國市場專屬款，選款前先確認台灣是否適用。'),
+   dict(name='中國專屬款',series=['中國專屬款'],t='品牌中國市場專屬款，選款前先確認台灣是否適用。'),
  ]),
  dict(k='acc',t='配件',sub='Accessories',season='27FW',col='#8a6d1f',lines=[
    dict(name='配件',match=lambda x:x['sheet']=='配件',t='帽子、手套、頸圍依保暖程度分級，加上背包與冬季襪。'),
@@ -29,7 +29,7 @@ P={
 '攀岩':dict(role='主力',map=1,ctx=7,tier=2.8,pos='Stone Master 輕暖羽絨與刷毛，攀岩出身也適合冬季日常。'),
 '越野跑':dict(role='專業機能',map=1,ctx=7.8,tier=2.4,pos='冬季越野跑，透氣好活動、保暖適中。'),
 'DNS 頂規線':dict(role='高單形象',map=1,ctx=9.4,tier=4,pos='完整洋蔥式頂規線：外層防護、保暖層、厚羽絨，形象陳列。'),
-'中國專屬款':dict(role='試單觀察',map=1,ctx=2,tier=2.2,pos='原廠中國市場專屬款，選款前先確認台灣是否適用。',intro='原廠為中國市場規劃的外套、鋪棉與羽絨款。'),
+'中國專屬款':dict(role='試單觀察',map=1,ctx=2,tier=2.2,pos='品牌中國市場專屬款，選款前先確認台灣是否適用。',intro='品牌為中國市場規劃的外套、鋪棉與羽絨款。'),
 '背包／包款':dict(role='補充款',pos='經典、技術、模組三種用途的背包與配件包。'),
 '帽子':dict(role='長銷基本',pos='依保暖程度分 LV1／LV2／LV3，秋冬加購主力。'),
 '手套':dict(role='補充款',pos='輕量日常、防風活動、寒冷多層三種用途。'),
